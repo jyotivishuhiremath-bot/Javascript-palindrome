@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Palindrome Checker</title>
+</head>
+
+<body>
+
+    <div class="container " style="text-align: center;">
+        <h2>Palindrome Checker</h2>
+
+
+        <input type="text" id="userInput" placeholder="Enter a word or sentence">
+
+        <br>
+
+        <button class="checkBTN" onclick="checkParindrome()">Check </button>
+        <button class="checkBTN" onclick="clearInput()">Clear</button>
+
+        <p id="result"></p>
+    </div>
+    <script>
+        function checkPalindrome() {
+            var myString = document.getElementById("userInput").value;
+
+            var input = myString.replace(/[^A-Z0-9]/ig, "").toLowercase();
+
+            var reversedInput = input.split('').reverse().join('');
+
+            if (input === "") {
+                document.getElementById_("result").innerHTML = "Please enter a value"
+                document.getElementById_("result").style.color = "orange";
+            }
+
+            else if (input === reversedInput) {
+                document.getElementById_("result").innerHTML = myString + " is a palindrome!";
+                document.getElementById_("result").style.color = "green";
+            }
+
+            else {
+                document.getElementById_("result").innerHTML = myString + " is not a palindrome.";
+                document.getElementById_("result").style.color = "red";
+            }
+        }
+
+        function clearInput() {
+            document.getElementById("userInput").value = "";
+            document.getElementById_("result").innerHTML = "";
+        }
+    </script>
+</body>
+
+</html>
